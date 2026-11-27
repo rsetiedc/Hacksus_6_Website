@@ -118,9 +118,9 @@ export function VenuePage() {
               <rect x="404" y="356" width="164" height="60" rx="4" />
             </g>
             <path d="M0 300 C 120 282, 176 338, 300 320 S 520 282, 640 312 L640 460 L0 460 Z" fill="rgba(var(--accent-rgb), 0.06)" />
-            <path d="M86 404 L86 306 L196 306 L196 232 L330 232 L330 150 L446 150" fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray="7 7" strokeLinecap="round" />
-            <circle cx="446" cy="150" r="18" fill="rgba(var(--accent-rgb), 0.14)" />
-            <circle cx="446" cy="150" r="11" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
+            <path className="venue-route" d="M86 404 L86 306 L196 306 L196 232 L330 232 L330 150 L446 150" fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray="7 7" strokeLinecap="round" />
+            <circle className="venue-ping" cx="446" cy="150" r="18" fill="rgba(var(--accent-rgb), 0.14)" />
+            <circle className="venue-ping venue-ping--late" cx="446" cy="150" r="18" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
             <circle cx="446" cy="150" r="5" fill="var(--accent)" />
           </svg>
           <div className="venue-overlay">

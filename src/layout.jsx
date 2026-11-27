@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PAGES, mlhTrustBadgeHref, mlhTrustBadgeUrl, mlhCodeOfConductUrl, mlhPrivacyPolicyUrl, discordUrl, contactEmail } from './data'
 import { ArrowRight, MenuIcon, useReveal } from './ui'
 
@@ -9,7 +9,45 @@ const NAV = [
 export function SiteLayout({ route, children }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const revealRef = useReveal([route])
+  const glowRef = useRef(null)
+  const progressRef = useRef(null)
   const closeMenu = () => setMenuOpen(false)
+
+  /* Soft light that trails the pointer (desktop, motion-friendly only). */
+  useEffect(() => {
+    const glow = glowRef.current
+    if (!glow) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (window.matchMedia('(pointer: coarse)').matches) return
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false
+    const loop = () => {
+      x += (tx - x) * 0.12
+      y += (ty - y) * 0.12
+      glow.style.transform = `translate3d(${x}px, ${y}px, 0)`
+      raf = requestAnimationFrame(loop)
+    }
+    const move = (e) => {
+      tx = e.clientX
+      ty = e.clientY
+      if (!on) { on = true; glow.classList.add('is-on'); loop() }
+    }
+    window.addEventListener('pointermove', move)
+    return () => { window.removeEventListener('pointermove', move); cancelAnimationFrame(raf) }
+  }, [])
+
+  /* Reading progress hairline across the very top of the page. */
+  useEffect(() => {
+    const bar = progressRef.current
+    if (!bar) return
+    const onScroll = () => {
+      const h = document.documentElement
+      const max = h.scrollHeight - h.clientHeight
+      bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     closeMenu()
@@ -21,6 +59,8 @@ export function SiteLayout({ route, children }) {
 
   return (
     <div className="site-shell" ref={revealRef}>
+      <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
+      <div className="cursor-glow" ref={glowRef} aria-hidden="true" />
       <div className="bg-scene" aria-hidden="true">
         <span className="bg-blob bg-blob--a" />
         <span className="bg-blob bg-blob--b" />

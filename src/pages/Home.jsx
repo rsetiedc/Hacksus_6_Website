@@ -2,6 +2,7 @@ import { PAGES, specials, mlhLogoUrl, applicationsCloseAt } from '../data'
 import { ArrowRight, BoltIcon, CalendarIcon, Countdown, CountUp, MapPinIcon, TrophyIcon, UsersIcon } from '../ui'
 
 const SPECIAL_ICONS = [UsersIcon, TrophyIcon, BoltIcon]
+const WORDMARK = "HackS'US"
 
 /* Home — the front door: hero, the weekend statement, highlights, and a card per section page. */
 export function HomePage() {
@@ -11,7 +12,11 @@ export function HomePage() {
         <div className="hero-fx" aria-hidden="true" />
         <div className="hero-inner">
           <p className="hero-kicker">Rajagiri · Kochi · 30–31 Jan 2027</p>
-          <h1 className="hero-wordmark">HackS&apos;US</h1>
+          <h1 className="hero-wordmark" aria-label="HackS'US">
+            {WORDMARK.split('').map((ch, i) => (
+              <span key={i} className="wm-letter" style={{ '--i': i }} aria-hidden="true">{ch}</span>
+            ))}
+          </h1>
           <p className="hero-edition"><span>Edition</span><strong>VI</strong><span>2027</span></p>
           <p className="hero-tagline">Build what&apos;s different — a free, 24-hour hackathon where one open track beats a hundred safe ideas.</p>
 
@@ -31,10 +36,10 @@ export function HomePage() {
           </div>
 
           <div className="hero-stats" aria-label="Event highlights">
-            <div><strong><CountUp to={24} suffix="h" /></strong><span>In person</span></div>
-            <div><strong><CountUp to={1} /></strong><span>Open track</span></div>
-            <div><strong><CountUp to={80000} prefix="₹" /></strong><span>Cash prizes</span></div>
-            <div><strong><CountUp to={200} /></strong><span>Hackers</span></div>
+            <div className="hero-stat" style={{ '--i': 0 }}><span className="stat-index" aria-hidden="true">STAT_01</span><strong><CountUp to={24} suffix="h" /></strong><span>In person</span></div>
+            <div className="hero-stat" style={{ '--i': 1 }}><span className="stat-index" aria-hidden="true">STAT_02</span><strong><CountUp to={1} /></strong><span>Open track</span></div>
+            <div className="hero-stat" style={{ '--i': 2 }}><span className="stat-index" aria-hidden="true">STAT_03</span><strong><CountUp to={80000} prefix="₹" /></strong><span>Cash prizes</span></div>
+            <div className="hero-stat" style={{ '--i': 3 }}><span className="stat-index" aria-hidden="true">STAT_04</span><strong><CountUp to={200} /></strong><span>Hackers</span></div>
           </div>
         </div>
       </section>
