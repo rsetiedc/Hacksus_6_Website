@@ -105,6 +105,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Creates the Pages site with build_type=workflow if it does not exist
+      # yet, so the very first run does not fail on an unconfigured site.
+      - name: Ensure Pages is enabled (GitHub Actions source)
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
