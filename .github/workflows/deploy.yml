@@ -1,0 +1,110 @@
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Pages deployments need these permissions; contents:read is for checkout.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; new pushes cancel queued builds.
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  # ---------- Stage 1: setup — checkout and pin the toolchain ----------
+  setup:
+    name: Stage 1 · Setup
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20 (with npm cache)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Report toolchain
+        run: |
+          echo "node $(node --version)"
+          echo "npm  $(npm --version)"
+
+  # ---------- Stage 2: install — clean dependency install, cached ----------
+  install:
+    name: Stage 2 · Install
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies (npm ci)
+        run: npm ci
+
+      - name: Save node_modules for the build stage
+        uses: actions/cache/save@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+  # ---------- Stage 3: build — production bundle into dist/ ----------
+  build:
+    name: Stage 3 · Build
+    needs: install
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # Key must match the one saved by the install stage, or this is a cache miss.
+      - name: Restore cached node_modules
+        id: deps-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      # Safety net: never build against a missing node_modules.
+      - name: Install dependencies on cache miss
+        if: steps.deps-cache.outputs.cache-hit != 'true'
+        run: npm ci
+
+      - name: Build with Vite
+        run: npm run build
+
+      - name: Upload dist/ as the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  # ---------- Stage 4: deploy — publish the artifact to Pages ----------
+  deploy:
+    name: Stage 4 · Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
