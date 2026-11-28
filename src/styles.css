@@ -544,18 +544,6 @@ p { margin-bottom: 0; }
   gap: 10px;
 }
 .console-id::before { color: var(--good); content: '$'; }
-.console-mark {
-  align-items: center;
-  border: 1px solid var(--hair-strong);
-  color: var(--accent);
-  display: inline-flex;
-  font-family: var(--font-display);
-  font-size: 13px;
-  height: 20px;
-  justify-content: center;
-  padding-top: 2px;
-  width: 24px;
-}
 .console-status {
   align-items: center;
   color: var(--accent);

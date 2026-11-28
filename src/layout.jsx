@@ -83,8 +83,7 @@ export function SiteLayout({ route, children }) {
 
       <header className="site-header">
         <a className="brand" href="#/" onClick={closeMenu} aria-label="HackS'US VI home">
-          <img className="brand-mark" src={`${import.meta.env.BASE_URL}hacksus-logo.webp`} alt="" width="34" height="60" />
-          <span className="brand-name">HackS&apos;US</span>
+          <img className="brand-mark" src={`${import.meta.env.BASE_URL}hacksus-logo.webp`} alt="HackS'US VI" width="34" height="60" />
         </a>
         <nav id="main-navigation" aria-label="Main navigation" className={`main-nav ${menuOpen ? 'is-open' : ''}`}>
           {NAV.map((p) => (

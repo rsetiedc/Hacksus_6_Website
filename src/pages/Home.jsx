@@ -61,7 +61,7 @@ export function HomePage() {
 
           <aside className="console reveal" aria-label="Event console">
             <div className="console-bar">
-              <span className="console-id"><span className="console-mark">H6</span> system.status</span>
+              <span className="console-id">system.status</span>
               <span className="console-status"><span className="status-dot" aria-hidden="true" /> Live</span>
             </div>
             <div className="console-body">
