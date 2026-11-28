@@ -1989,3 +1989,63 @@ details[open] p { animation: faq-in .4s var(--ease); }
   animation: caret-blink 1.1s steps(1, end) infinite;
   opacity: 1;
 }
+
+/* ------------------------------ intro sequence ------------------------------ */
+/* Boot overlay: logo assembles from shards, then the page reveals beneath it.
+   Timings live in src/Intro.jsx (REVEAL_AT / GONE_AT). */
+
+html.intro-lock { overflow: hidden; }
+
+.intro {
+  align-items: center;
+  background: var(--bg);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  opacity: 1;
+  position: fixed;
+  transition: opacity .55s var(--ease);
+  z-index: 100;
+}
+.intro.is-leaving { opacity: 0; pointer-events: none; }
+
+.intro-glow {
+  background: radial-gradient(closest-side, rgba(var(--accent-rgb), .16), transparent 70%);
+  height: 70vmin;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 70vmin;
+}
+
+.intro-mark {
+  filter: drop-shadow(0 0 30px rgba(var(--accent-rgb), .35));
+  height: min(52vh, 380px);
+  position: relative;
+  width: auto;
+  aspect-ratio: 344 / 611;
+}
+
+.intro-shard {
+  animation: intro-shard-in .9s var(--ease) both;
+  animation-delay: var(--d);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  inset: 0;
+  position: absolute;
+}
+.intro.is-leaving .intro-mark { animation: intro-mark-out .5s var(--ease) both; }
+
+@keyframes intro-shard-in {
+  from { opacity: 0; transform: translate(var(--dx), 26px) rotate(var(--rot)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes intro-mark-out {
+  to { opacity: 0; transform: scale(1.06); filter: drop-shadow(0 0 60px rgba(var(--accent-rgb), .6)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+}

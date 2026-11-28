@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { SiteLayout } from './layout'
+import { Intro } from './Intro'
 import { HomePage } from './pages/Home'
 import { StoryPage, ThemePage, SchedulePage } from './pages/EventPages'
 import { PrizesPage, VenuePage, FaqPage, ApplyPage } from './pages/AttendPages'
@@ -58,12 +59,25 @@ function App() {
   const raw = useHashRoute()
   const route = ROUTES[raw] ? raw : ''
   const Page = ROUTES[route]
+  // The intro overlay plays on first load; the page mounts as the overlay fades
+  // so the hero entrance reads as the reveal (see Intro.jsx).
+  const [introState, setIntroState] = useState('playing') // playing | revealing | gone
   return (
-    <SiteLayout route={route}>
-      <div className="route-in" key={route}>
-        <Page />
-      </div>
-    </SiteLayout>
+    <>
+      {introState !== 'gone' && (
+        <Intro
+          onReveal={() => setIntroState('revealing')}
+          onGone={() => setIntroState('gone')}
+        />
+      )}
+      {introState !== 'playing' && (
+        <SiteLayout route={route}>
+          <div className="route-in" key={route}>
+            <Page />
+          </div>
+        </SiteLayout>
+      )}
+    </>
   )
 }
 
