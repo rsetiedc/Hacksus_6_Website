@@ -237,22 +237,13 @@ p { margin-bottom: 0; }
 }
 .brand { align-items: center; display: inline-flex; gap: 10px; }
 .brand-mark {
-  align-items: center;
-  background: linear-gradient(180deg, var(--accent-hi), var(--accent-dark));
-  color: var(--on-accent);
-  display: inline-flex;
-  font-family: var(--font-display);
-  font-size: 20px;
-  height: 34px;
-  justify-content: center;
-  letter-spacing: .04em;
-  padding-top: 3px;
-  position: relative;
-  width: 34px;
-  transition: box-shadow .2s var(--ease);
-  clip-path: polygon(0 0, 100% 0, 100% 62%, 68% 100%, 0 100%);
+  display: block;
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  transition: filter .2s var(--ease), transform .25s var(--ease);
 }
-.brand:hover .brand-mark { box-shadow: 0 0 26px rgba(var(--accent-rgb), .75); }
+.brand:hover .brand-mark { filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), .8)); }
 .brand-name {
   color: var(--ink);
   font-family: var(--font-display);
@@ -1536,7 +1527,7 @@ details p a { color: var(--accent); text-decoration: underline; text-underline-o
 }
 
 /* brand mark tilts to attention */
-.brand-mark { transition: box-shadow .2s var(--ease), transform .25s var(--ease); }
+.brand-mark { transition: filter .2s var(--ease), transform .25s var(--ease); }
 .brand:hover .brand-mark { transform: rotate(-5deg) scale(1.08); }
 
 /* route change: deeper entrance */

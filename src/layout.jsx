@@ -83,7 +83,7 @@ export function SiteLayout({ route, children }) {
 
       <header className="site-header">
         <a className="brand" href="#/" onClick={closeMenu} aria-label="HackS'US VI home">
-          <span className="brand-mark">H6</span>
+          <img className="brand-mark" src={`${import.meta.env.BASE_URL}hacksus-logo.webp`} alt="" width="34" height="60" />
           <span className="brand-name">HackS&apos;US</span>
         </a>
         <nav id="main-navigation" aria-label="Main navigation" className={`main-nav ${menuOpen ? 'is-open' : ''}`}>
@@ -103,7 +103,7 @@ export function SiteLayout({ route, children }) {
       <footer className="site-footer">
         <div className="footer-inner">
           <div className="footer-top">
-            <a className="brand" href="#/"><span className="brand-mark">H6</span><span className="brand-name">HackS&apos;US</span></a>
+            <a className="brand" href="#/"><img className="brand-mark" src={`${import.meta.env.BASE_URL}hacksus-logo.webp`} alt="" width="34" height="60" /><span className="brand-name">HackS&apos;US</span></a>
             <nav className="footer-links" aria-label="Footer navigation">
               {NAV.map((p) => <a key={p.route} href={`#/${p.route}`}>{p.label}</a>)}
               <a href="#/apply">Apply</a>
