@@ -93,40 +93,21 @@ export function VenuePage() {
             <li>Power, water and snacks available all night.</li>
             <li>Quiet space for the hours when the build gets hard.</li>
           </ul>
-          <a className="text-link" href={mapUrl} target="_blank" rel="noreferrer">Open Kochi map <ArrowRight /></a>
+          <a className="text-link" href={mapUrl} target="_blank" rel="noreferrer">Open in Google Maps <ArrowRight /></a>
         </div>
-        <div className="venue-card reveal" aria-label="Map to Rajagiri School of Engineering, Kochi">
-          <svg className="venue-map" viewBox="0 0 640 460" role="img" aria-label="Simplified map with the route to Rajagiri, Kochi">
-            <defs>
-              <pattern id="venue-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M40 0H0V40" fill="none" stroke="rgba(var(--accent-rgb), 0.10)" strokeWidth="1" />
-              </pattern>
-            </defs>
-            <rect width="640" height="460" fill="#060606" />
-            <rect width="640" height="460" fill="url(#venue-grid)" />
-            <g fill="rgba(246,247,235,0.025)" stroke="rgba(246,247,235,0.07)">
-              <rect x="56" y="56" width="128" height="76" rx="4" />
-              <rect x="208" y="48" width="92" height="112" rx="4" />
-              <rect x="332" y="64" width="132" height="64" rx="4" />
-              <rect x="500" y="52" width="92" height="120" rx="4" />
-              <rect x="64" y="184" width="104" height="84" rx="4" />
-              <rect x="196" y="196" width="96" height="56" rx="4" />
-              <rect x="328" y="172" width="108" height="96" rx="4" />
-              <rect x="492" y="212" width="104" height="72" rx="4" />
-              <rect x="96" y="344" width="120" height="72" rx="4" />
-              <rect x="252" y="332" width="112" height="88" rx="4" />
-              <rect x="404" y="356" width="164" height="60" rx="4" />
-            </g>
-            <path d="M0 300 C 120 282, 176 338, 300 320 S 520 282, 640 312 L640 460 L0 460 Z" fill="rgba(var(--accent-rgb), 0.06)" />
-            <path className="venue-route" d="M86 404 L86 306 L196 306 L196 232 L330 232 L330 150 L446 150" fill="none" stroke="var(--accent)" strokeWidth="2" strokeDasharray="7 7" strokeLinecap="round" />
-            <circle className="venue-ping" cx="446" cy="150" r="18" fill="rgba(var(--accent-rgb), 0.14)" />
-            <circle className="venue-ping venue-ping--late" cx="446" cy="150" r="18" fill="none" stroke="var(--accent)" strokeWidth="1.5" />
-            <circle cx="446" cy="150" r="5" fill="var(--accent)" />
-          </svg>
+        <div className="venue-card reveal" aria-label="Map to Rajagiri School of Engineering and Technology, Kochi">
+          <iframe
+            className="venue-map"
+            title="Map — Rajagiri School of Engineering and Technology, Rajagiri Valley, Kakkanad, Kochi"
+            src="https://www.google.com/maps?q=Rajagiri+School+of+Engineering+and+Technology,+Rajagiri+Valley,+Kakkanad,+Kochi,+Kerala+682039&z=15&output=embed"
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+          />
           <div className="venue-overlay">
             <span className="venue-chip">Kochi · Kerala</span>
-            <h3>Rajagiri School of Engineering</h3>
-            <p>10.116° N · 76.315° E — one hall, open and staffed all weekend.</p>
+            <h3>Rajagiri School of Engineering &amp; Technology</h3>
+            <p>Rajagiri Valley, Kakkanad — 9.993° N · 76.358° E. One hall, open and staffed all weekend.</p>
           </div>
         </div>
       </div>

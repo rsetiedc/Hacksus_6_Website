@@ -1796,21 +1796,14 @@ details p a { color: var(--accent); text-decoration: underline; text-underline-o
   .pool.is-visible .pool-seg--5 { transition-delay: .48s; }
 }
 
-/* venue map: route marches, pin pings, card zooms */
-.venue-map { transition: transform .6s var(--ease); }
-.venue-card:hover .venue-map { transform: scale(1.035); }
-.venue-map .venue-route { animation: route-march 1.5s linear infinite; }
-@keyframes route-march { to { stroke-dashoffset: -28; } }
-.venue-map .venue-ping {
-  animation: pin-ping 2.6s ease-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
+/* venue map: live Google embed, dark-themed to match the card; card zooms on hover */
+.venue-map {
+  border: 0;
+  filter: invert(.92) hue-rotate(160deg) saturate(.85) brightness(.95);
+  opacity: .92;
+  transition: transform .6s var(--ease), filter .3s var(--ease);
 }
-.venue-map .venue-ping--late { animation-delay: 1.3s; }
-@keyframes pin-ping {
-  0% { opacity: .9; transform: scale(.5); }
-  70%, 100% { opacity: 0; transform: scale(2.1); }
-}
+.venue-card:hover .venue-map { filter: invert(.92) hue-rotate(160deg) saturate(1) brightness(1); transform: scale(1.035); }
 
 /* FAQ answers unfold */
 .faq-chevron { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
